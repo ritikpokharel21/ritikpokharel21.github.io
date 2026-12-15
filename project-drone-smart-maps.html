@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>From Drone to Smart Maps - Ritik Pokharel</title>
+  <meta name="description" content="Repeat drone mapping of three Baton Rouge sites: 2.5 cm maps and surface models in ArcGIS Pro, measured earthwork, new construction, tree loss and land cover with GeoAI, told as a public ArcGIS StoryMap.">
+  <link rel="canonical" href="https://ritikpokharel21.github.io/project-drone-smart-maps.html">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0B1410" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#F8FAFC" media="(prefers-color-scheme: light)">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="back-home glass" href="index.html"><span aria-hidden="true">&larr;</span> Home</a>
+    <button class="share-btn glass" id="shareBtn" type="button" aria-label="Share this page" data-tip="Share">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+      </button>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" aria-pressed="false">
+      <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+      </svg>
+      <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+      </svg>
+    </button>
+  </header>
+
+  <main class="container project-page">
+    <div class="project-tabs-wrap glass"><nav class="project-tabs" aria-label="Projects">
+        <a href="project-rice-yield.html" class="ptab">Project 1</a>
+        <a href="project-community-hub.html" class="ptab">Project 2</a>
+        <a href="project-soil-fertility.html" class="ptab">Project 3</a>
+        <a href="project-parish-field-system.html" class="ptab">Project 4</a>
+        <a href="project-uas-acquisition.html" class="ptab">Project 5</a>
+        <a href="project-brg-modernization.html" class="ptab">Project 6</a>
+        <a href="project-drone-smart-maps.html" class="ptab active" aria-current="page">Project 7</a>
+      </nav></div>
+    <p class="section-kicker mono">UAS &middot; CHANGE DETECTION &middot; GEOAI</p>
+    <h1>From Drone to Smart Maps</h1>
+    <div class="project-summary">
+      <p><strong>Problem:</strong> three Baton Rouge sites were changing (a neighbourhood under construction, a new building, a stable control campus), and photos alone could not say how much changed, where, or when.</p>
+      <p><strong>Role:</strong> planned and flew repeat drone missions on the same flight plan about every two weeks (July to November 2026), processed orthomosaics and surface models in ArcGIS Pro, measured change, ran Esri pretrained deep learning models, and built the public ArcGIS StoryMap.</p>
+      <p><strong>Outcome:</strong> 2.5 cm maps; about 109,000 m&sup3; of earth dug at Burbank; a new building at CES dated to a two-week window; 20 trees removed; land cover classified at 90-96% accuracy.</p>
+    </div>
+    <h2>Interactive StoryMap</h2>
+    <a class="story-preview" href="https://storymaps.arcgis.com/stories/54f19bbef8bc49798d266c60dea60dc8" target="_blank" rel="noopener" aria-label="Open the From Drone to Smart Maps ArcGIS StoryMap in a new tab">
+      <video class="story-preview-video" autoplay muted loop playsinline preload="metadata" poster="assets/img/project-7-drone.jpg" width="1280" height="720" aria-hidden="true">
+        <source src="assets/video/drone-cover.mp4" type="video/mp4">
+      </video>
+      <span class="story-badge mono">ArcGIS StoryMap &middot; interactive</span>
+      <span class="story-overlay">
+        <span class="story-title">From Drone to Smart Maps</span>
+        <span class="story-sub">Scroll the maps, swipe between dates, click any tree or car.</span>
+        <span class="story-cta">Open the StoryMap &rarr;</span>
+      </span>
+    </a>
+    <h2>What the drone measured</h2>
+    <figure class="workflow-figure">
+      <img src="assets/img/drone-results-collage.jpg" alt="Six maps of the Burbank site: surface height, elevation change, earth moved, when it changed, deep learning land cover, and about 420 detected tree crowns" loading="lazy" width="1800" height="1400" style="background:#13222f">
+      <figcaption>Burbank site, 31 Jul to 6 Nov 2026: surface height, what went up and down, how much earth moved, when it changed, land cover from deep learning, and every tree crown.</figcaption>
+    </figure>
+    <p class="pdf-actions">
+      <a class="btn btn-secondary glass" href="https://storymaps.arcgis.com/stories/54f19bbef8bc49798d266c60dea60dc8" target="_blank" rel="noopener">Open the full StoryMap</a>
+    </p>
+  </main>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

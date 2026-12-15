@@ -714,3 +714,17 @@ body.lightbox-open { overflow: hidden; }
 }
 @keyframes hint-bob { 0%, 100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(4px); } }
 @media (prefers-reduced-motion: reduce) { .scroll-hint { animation: none; } }
+
+/* Project 7: clickable StoryMap preview (looping cover film) */
+.story-preview { position: relative; display: block; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); margin: 0 0 2.5rem; aspect-ratio: 16 / 9; background: #13222f; text-decoration: none; }
+.story-preview-video { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.6s ease; }
+.story-preview:hover .story-preview-video { transform: scale(1.03); }
+.story-badge { position: absolute; top: 14px; right: 14px; padding: 0.4em 0.85em; border-radius: 999px; font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: #fff; background: rgb(0 0 0 / 0.5); backdrop-filter: blur(6px); }
+.story-overlay { position: absolute; left: 0; right: 0; bottom: 0; padding: 3.5rem 1.4rem 1.3rem; display: flex; flex-direction: column; gap: 0.35rem; color: #fff; background: linear-gradient(to top, rgb(0 0 0 / 0.75), transparent); }
+.story-title { font-family: "Space Grotesk", sans-serif; font-size: clamp(1.2rem, 3vw, 1.7rem); font-weight: 600; }
+.story-sub { font-size: 0.95rem; opacity: 0.85; }
+.story-cta { align-self: flex-start; margin-top: 0.5rem; padding: 0.55em 1.1em; border-radius: 999px; background: var(--accent); color: #fff; font-weight: 600; font-size: 0.92rem; }
+.story-preview:hover .story-cta, .story-preview:focus-visible .story-cta { filter: brightness(1.1); }
+.story-preview:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px; }
+@media (max-width: 640px) { .story-sub { display: none; } .story-overlay { padding: 2.5rem 1rem 1rem; } }
+@media (prefers-reduced-motion: reduce) { .story-preview-video { display: none; } .story-preview { background: url("../img/project-7-drone.jpg") center / cover; } }

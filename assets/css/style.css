@@ -729,8 +729,7 @@ body.lightbox-open { overflow: hidden; }
 @media (max-width: 640px) { .story-sub { display: none; } .story-overlay { padding: 2.5rem 1rem 1rem; } }
 @media (prefers-reduced-motion: reduce) { .story-preview-video { display: none; } .story-preview { background: url("../img/project-7-drone.jpg") center / cover; } }
 
-/* Hero name on phones: name on one line, credential below it (desktop unchanged) */
-@media (max-width: 768px) {
-  .hero-comma { display: none; }
-  .hero-cred { display: block; white-space: nowrap; }
+/* Hero name on phones: slightly smaller so "Ritik Pokharel, GISP-E" fits one line (desktop unchanged) */
+@media (max-width: 560px) {
+  #hero-title { font-size: min(8.6vw, 2.6rem); }
 }

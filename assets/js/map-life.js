@@ -20,6 +20,18 @@
   var VB_W = 9645, VB_H = 11654, TX = 108.1, TY = 521.1;
   var W = 0, H = 0, scale = 1, ox = 0, oy = 0, dpr = 1;
 
+  var visibleRoads = [];
+  function computeVisible() {
+    visibleRoads = roads.filter(function (road) {
+      for (var t = 0; t <= 1.0001; t += 0.1) {
+        var pt = toScreen(road.el.getPointAtLength(road.len * t));
+        if (pt.x > -60 && pt.x < W + 60 && pt.y > -60 && pt.y < H + 60) return true;
+      }
+      return false;
+    });
+    if (!visibleRoads.length) visibleRoads = roads;
+  }
+
   function resize() {
     dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     W = window.innerWidth; H = window.innerHeight;
@@ -30,6 +42,7 @@
     scale = Math.max(W / VB_W, H / VB_H); // preserveAspectRatio slice
     ox = (W - VB_W * scale) / 2;
     oy = (H - VB_H * scale) / 2;
+    if (roads.length) computeVisible();
   }
 
   function toScreen(pt) {
@@ -52,12 +65,13 @@
   // Traffic dots: travel a road, sometimes wait, fade at the ends.
   var dots = [];
   function spawnDot(anywhere) {
-    var road = pick(roads);
+    var road = pick(visibleRoads.length ? visibleRoads : roads);
     return {
       road: road,
       d: anywhere ? rand(0, road.len) : (Math.random() < 0.5 ? 0 : road.len),
       dir: Math.random() < 0.5 ? 1 : -1,
       speed: rand(60, 150),          // SVG units/sec, slow and calm
+      vel: 0,                         // current velocity, eases in/out
       wait: 0,                        // seconds remaining stopped
       nextWait: rand(4, 14),          // countdown to a possible stop
       r: rand(1.1, 1.9),              // screen px core radius
@@ -136,13 +150,16 @@
     // Update traffic.
     for (var k = 0; k < dots.length; k++) {
       var dot = dots[k];
-      if (dot.wait > 0) {
-        dot.wait -= dt;
-      } else {
-        dot.d += dot.dir * dot.speed * dt;
+      // Ease velocity toward target: brake gently before a stop, pull away gently after.
+      var target = dot.wait > 0 ? 0 : dot.speed;
+      if (dot.wait > 0) dot.wait -= dt;
+      dot.vel += (target - dot.vel) * Math.min(1, dt * 2.2);
+      if (Math.abs(target - dot.vel) < 1) dot.vel = target;
+      dot.d += dot.dir * dot.vel * dt;
+      if (dot.wait <= 0) {
         dot.nextWait -= dt;
         if (dot.nextWait <= 0) {
-          if (Math.random() < 0.55) dot.wait = rand(1.2, 3.6); // waiting its turn
+          if (Math.random() < 0.55) dot.wait = rand(1.6, 4.0); // waiting its turn
           dot.nextWait = rand(5, 15);
         }
       }
@@ -181,6 +198,15 @@
       var d2 = dots[n];
       if (d2.alpha <= 0.01 || d2.x < -20 || d2.y < -20 || d2.x > W + 20 || d2.y > H + 20) continue;
       var sprite = d2.warm ? sprites.warm : (dark ? sprites.emeraldDark : sprites.emeraldLight);
+      // Light trail: three fading ghosts along the road behind the dot.
+      for (var tr = 1; tr <= 3; tr++) {
+        var td = d2.d - d2.dir * tr * 26;
+        if (td < 0 || td > d2.road.len) continue;
+        var tp = toScreen(d2.road.el.getPointAtLength(td));
+        var trGlow = d2.r * (5 - tr * 0.9);
+        ctx.globalAlpha = d2.alpha * (dark ? 0.16 : 0.12) / tr;
+        ctx.drawImage(sprite, tp.x - trGlow, tp.y - trGlow, trGlow * 2, trGlow * 2);
+      }
       var glow = d2.r * 5;
       ctx.globalAlpha = d2.alpha * (dark ? 0.5 : 0.38);
       ctx.drawImage(sprite, d2.x - glow, d2.y - glow, glow * 2, glow * 2);

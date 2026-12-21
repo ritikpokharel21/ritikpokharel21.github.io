@@ -75,6 +75,15 @@ html { scroll-behavior: smooth; scroll-padding-top: 104px; }
   mask-image: radial-gradient(115% 85% at 50% 32%, #000 22%, transparent 76%);
 }
 .map-backdrop svg { display: block; width: 100%; height: 100%; }
+/* Map life canvas: traffic dots + river flow, desktop only */
+.map-life { position: absolute; inset: 0; display: none; }
+@media (min-width: 1024px) and (pointer: fine) {
+  .map-life { display: block; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .map-life { display: none !important; }
+}
+
 .site-header, main, .site-footer { position: relative; z-index: 1; }
 .br-minor path { fill: none; stroke: var(--map-minor); stroke-width: 4.5; opacity: var(--map-minor-op); }
 .br-arterial path { fill: none; stroke: var(--map-arterial); stroke-width: 8; opacity: var(--map-arterial-op); stroke-linecap: round; }

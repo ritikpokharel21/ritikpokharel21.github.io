@@ -43,6 +43,7 @@
     ox = (W - VB_W * scale) / 2;
     oy = (H - VB_H * scale) / 2;
     if (roads.length) computeVisible();
+    buildContours();
   }
 
   function toScreen(pt) {
@@ -113,6 +114,55 @@
     riverDark: makeSprite('110,135,160')
   };
 
+
+  // Contour breathing: topographic loops in the lower-right whitespace.
+  var contourRings = [];
+  function buildContours() {
+    contourRings = [];
+    var hills = [
+      { cx: W * 0.80, cy: H * 0.74, maxR: Math.min(W, H) * 0.34, seed: 1.7 },
+      { cx: W * 0.63, cy: H * 0.88, maxR: Math.min(W, H) * 0.20, seed: 4.3 }
+    ];
+    hills.forEach(function (hill) {
+      for (var r = 26; r < hill.maxR; r += 27) {
+        var pts = [];
+        var steps = 90;
+        for (var i = 0; i <= steps; i++) {
+          var a = (i / steps) * Math.PI * 2;
+          var wobble = 1
+            + 0.16 * Math.sin(a * 3 + hill.seed + r * 0.012)
+            + 0.09 * Math.sin(a * 5 - hill.seed * 2 + r * 0.02)
+            + 0.05 * Math.sin(a * 8 + hill.seed);
+          pts.push({
+            x: hill.cx + Math.cos(a) * r * 1.25 * wobble,
+            y: hill.cy + Math.sin(a) * r * 0.82 * wobble
+          });
+        }
+        contourRings.push(pts);
+      }
+    });
+  }
+
+  function drawContours(now, dark) {
+    if (!contourRings.length) return;
+    var breath = 0.5 + 0.5 * Math.sin(now / 1000 * (Math.PI * 2 / 7)); // 7s cycle
+    var base = dark ? 0.04 + breath * 0.07 : 0.03 + breath * 0.055;
+    ctx.lineWidth = 1;
+    for (var i = 0; i < contourRings.length; i++) {
+      var pts = contourRings[i];
+      // Inner rings breathe a touch stronger, like elevation emphasis.
+      var a = base * (1 - (i % 9) * 0.045);
+      ctx.strokeStyle = dark
+        ? 'rgba(157,179,166,' + a.toFixed(3) + ')'
+        : 'rgba(100,116,139,' + a.toFixed(3) + ')';
+      ctx.beginPath();
+      ctx.moveTo(pts[0].x, pts[0].y);
+      for (var j = 1; j < pts.length; j++) ctx.lineTo(pts[j].x, pts[j].y);
+      ctx.closePath();
+      ctx.stroke();
+    }
+  }
+
   function theme() {
     return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
   }
@@ -131,6 +181,7 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
     var dark = theme() === 'dark';
+    drawContours(now, dark);
 
     // River first, underneath everything.
     if (riverEl) {

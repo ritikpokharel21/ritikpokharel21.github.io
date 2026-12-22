@@ -1,5 +1,5 @@
 /* Map life: whisper-subtle traffic dots on real road paths + river flow.
-   All screens including phone, off for reduced motion.
+   PC only (min-width 1024px), off for reduced motion.
    Undo: revert the commit that added this file. */
 (function () {
   'use strict';
@@ -8,7 +8,7 @@
   var svg = backdrop.querySelector('svg');
   if (!svg) return;
 
-  var desktop = window.matchMedia('(min-width: 0px)'); // all screens, phone included
+  var desktop = window.matchMedia('(min-width: 1024px)'); // PC only, never phone
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   var canvas = document.createElement('canvas');

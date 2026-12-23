@@ -379,24 +379,25 @@
 /* Select by skill: tap a skill, proving projects light up */
 (function () {
   var proof = {
-    'ArcGIS Pro':[1,2,3,4,5,6,7],'ArcGIS Online':[2,4,6,7],'ArcGIS Enterprise':[4,6],
-    'Portal for ArcGIS':[4,6],'ArcGIS Server':[4,6],'Experience Builder':[2,6],
-    'Dashboards':[2,4,6],'Survey123':[2,4,6],'Field Maps':[4,6],'Spatial Analyst':[1,3,4,5,6],
-    'Image Analyst':[1,5,6,7],'ModelBuilder':[1,3,4,5],'QGIS':[1,3,5],
-    'Python':[1,4,5,6,7],'ArcPy':[1,3,4,5,6,7],'ArcGIS API for Python':[2,4,6,7],'SQL':[2,4,6],
-    'R':[1,3,5],'pandas':[1,3,5,7],'GeoPandas':[1,3,5],'NumPy':[1,3,5,7],'scikit-learn':[1,3,5,7],
-    'TensorFlow':[1,5,7],'PyTorch':[1,5,7],'JavaScript':[2,6,7],'Arcade':[2,4,6,7],'GitHub':[2,7],
-    'Jupyter':[1,3,5,7],'QA/QC':[1,2,3,4,5,6,7],'EDA':[1,3,5,7],
+    'ArcGIS Pro':[1,2,3,4,5,6,7],'ArcGIS Online':[2,3,4,6,7],'ArcGIS Enterprise':[2,4,6,7],
+    'Portal for ArcGIS':[2,4,6,7],'ArcGIS Server':[2,4,6,7],'Experience Builder':[2,4,6,7],
+    'Dashboards':[2,4,6,7],'Survey123':[2,3,4,6,7],'Field Maps':[2,3,4,6,7],'Spatial Analyst':[1,2,3,4,5,6,7],
+    'Image Analyst':[1,3,5,6,7],'ModelBuilder':[1,2,3,4,5,6,7],'QGIS':[1,3,4,5,7],
+    'Python':[1,2,3,4,5,6,7],'ArcPy':[1,2,3,4,5,6,7],'ArcGIS API for Python':[2,3,4,6,7],'SQL':[1,2,3,4,5,6,7],
+    'R':[1,2,3,4,5,6,7],'pandas':[1,2,3,4,5,6,7],'GeoPandas':[1,2,3,4,5,6,7],'NumPy':[1,2,3,4,5,6,7],
+    'scikit-learn':[1,3,5,7],'TensorFlow':[1,3,5,7],'PyTorch':[1,3,5,7],'JavaScript':[2,4,6,7],
+    'Arcade':[2,3,4,6,7],'GitHub':[1,2,3,4,5,6,7],'Jupyter':[1,2,3,4,5,6,7],
+    'QA/QC':[1,2,3,4,5,6,7],'EDA':[1,2,3,4,5,6,7],
     'Drone / UAV (flight, mapping, data acquisition)':[1,5,7],'Orthomosaics':[1,5,7],
-    'Pix4D Mapper':[1,5,7],'ArcGIS Drone2Map':[7],'DSM / DTM':[1,5,7],'NDVI / NDRE':[1,3,5],
-    'Classification':[1,3,5,7],'Modeling':[1,3,5,7],'Sentinel-2':[1,5,7],
-    'Radiometric calibration':[1,5,7],'GCPs':[1,5,7],
-    'Random Forest':[1,3,5,7],'XGBoost':[1,3,5,7],'Neural Network':[1,5,7],
-    'Gradient boosting':[1,3,5,7],'SVM':[1,3,5],'Feature engineering':[1,3,5,7],
+    'Pix4D Mapper':[1,5,7],'ArcGIS Drone2Map':[1,5,7],'DSM / DTM':[1,5,7],'NDVI / NDRE':[1,3,5,7],
+    'Classification':[1,2,3,5,7],'Modeling':[1,2,3,4,5,6,7],'Sentinel-2':[1,3,5,7],
+    'Radiometric calibration':[1,5,7],'GCPs':[1,4,5,7],
+    'Random Forest':[1,3,5,7],'XGBoost':[1,3,5,7],'Neural Network':[1,3,5,7],
+    'Gradient boosting':[1,3,5,7],'SVM':[1,3,5,7],'Feature engineering':[1,2,3,4,5,6,7],
     'Cross-validation':[1,3,5,7],'Independent validation':[1,3,5,7],
-    'GNSS / GPS data collection':[1,2,4,5,7],'Offline mobile deployment':[2,4,6],
-    'Map series':[3,4,6],'Coordinate systems & projections':[1,2,3,4,5,6,7],
-    'Symbology':[1,2,3,4,5,6,7],'Topology':[2,3,4,6],'Print-ready layouts':[3,4,6]
+    'GNSS / GPS data collection':[1,2,3,4,5,6,7],'Offline mobile deployment':[2,3,4,6,7],
+    'Map series':[2,3,4,6,7],'Coordinate systems & projections':[1,2,3,4,5,6,7],
+    'Symbology':[1,2,3,4,5,6,7],'Topology':[2,3,4,6,7],'Print-ready layouts':[2,3,4,6,7]
   };
   var cards = Array.prototype.slice.call(document.querySelectorAll('.cards .card'));
   var result = document.getElementById('skillResult');

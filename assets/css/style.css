@@ -409,9 +409,8 @@ html[data-theme="dark"] .btn-secondary { color: var(--accent-text); }
 .skill-hint { color: var(--muted); margin-top: -0.4rem; }
 .skill-result { min-height: 1.5em; font-weight: 600; }
 .skill-result a { color: var(--accent-text); }
-.card { transition: opacity .35s ease, box-shadow .35s ease; }
-.cards.skill-filter .card { opacity: 0.35; }
-.cards.skill-filter .card.skill-proof { opacity: 1; box-shadow: 0 0 0 2px var(--accent), var(--shadow); }
+.skill-projects { margin: 0 0 0.7rem; font-weight: 600; }
+.skill-projects a { color: var(--accent-text); }
 html[data-theme="dark"] .chips li { color: var(--ink); border-color: var(--line); }
 
 /* Map */

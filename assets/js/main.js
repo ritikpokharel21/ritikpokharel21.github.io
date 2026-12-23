@@ -400,8 +400,7 @@
     'Symbology':[1,2,3,4,5,6,7],'Topology':[3,4,6],'Print-ready layouts':[1,3,4,5,6]
   };
   var cards = Array.prototype.slice.call(document.querySelectorAll('.cards .card'));
-  var grid = document.querySelector('.cards');
-  if (!cards.length || !grid) return;
+  if (!cards.length) return;
   var names = cards.map(function (c) {
     var h = c.querySelector('h3'); return h ? h.textContent.trim() : '';
   });
@@ -410,18 +409,19 @@
     btn.addEventListener('click', function () {
       var skill = btn.textContent.trim();
       document.querySelectorAll('.chips li.skill-on').forEach(function (li) { li.classList.remove('skill-on'); });
-      if (active === skill) {
-        active = null; grid.classList.remove('skill-filter');
-        cards.forEach(function (c) { c.classList.remove('skill-proof'); });
-return;
-      }
+      document.querySelectorAll('.skill-projects').forEach(function (el) { el.remove(); });
+      if (active === skill) { active = null; return; }
       active = skill;
       btn.parentElement.classList.add('skill-on');
       var idx = proof[skill] || [];
-      grid.classList.add('skill-filter');
-      cards.forEach(function (c, i) { c.classList.toggle('skill-proof', idx.indexOf(i + 1) !== -1); });
-      var proj = document.getElementById('projects');
-      if (proj) proj.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      var group = btn.closest('.skill-group');
+      if (!group || !idx.length) return;
+      var line = document.createElement('p');
+      line.className = 'skill-projects';
+      line.innerHTML = idx.map(function (n) {
+        return '<a href="' + cards[n-1].getAttribute('data-project') + '">' + names[n-1] + '</a>';
+      }).join(' · ');
+      group.insertBefore(line, group.firstChild);
     });
   });
 })();

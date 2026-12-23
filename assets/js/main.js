@@ -427,7 +427,7 @@
         result.innerHTML = skill + ' - proven in ' + idx.length + (idx.length === 1 ? ' project: ' : ' projects: ') +
           idx.map(function (n) {
             return '<a href="' + cards[n-1].getAttribute('data-project') + '">' + names[n-1] + '</a>';
-          }).join(' · ') + ' <a href="#projects">(see them light up)</a>';
+          }).join(' · ');
       }
     });
   });

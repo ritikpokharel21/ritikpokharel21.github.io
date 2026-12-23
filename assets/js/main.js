@@ -420,6 +420,8 @@ return;
       var idx = proof[skill] || [];
       grid.classList.add('skill-filter');
       cards.forEach(function (c, i) { c.classList.toggle('skill-proof', idx.indexOf(i + 1) !== -1); });
+      var proj = document.getElementById('projects');
+      if (proj) proj.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   });
 })();

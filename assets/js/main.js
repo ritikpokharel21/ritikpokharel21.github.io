@@ -400,9 +400,8 @@
     'Symbology':[1,2,3,4,5,6,7],'Topology':[2,3,4,6,7],'Print-ready layouts':[2,3,4,6,7]
   };
   var cards = Array.prototype.slice.call(document.querySelectorAll('.cards .card'));
-  var result = document.getElementById('skillResult');
   var grid = document.querySelector('.cards');
-  if (!cards.length || !result || !grid) return;
+  if (!cards.length || !grid) return;
   var names = cards.map(function (c) {
     var h = c.querySelector('h3'); return h ? h.textContent.trim() : '';
   });
@@ -414,21 +413,13 @@
       if (active === skill) {
         active = null; grid.classList.remove('skill-filter');
         cards.forEach(function (c) { c.classList.remove('skill-proof'); });
-        result.textContent = ''; return;
+return;
       }
       active = skill;
       btn.parentElement.classList.add('skill-on');
       var idx = proof[skill] || [];
       grid.classList.add('skill-filter');
       cards.forEach(function (c, i) { c.classList.toggle('skill-proof', idx.indexOf(i + 1) !== -1); });
-      if (!idx.length) {
-        result.textContent = skill + ' - certified, see the certificates page.';
-      } else {
-        result.innerHTML = skill + ' - proven in ' + idx.length + (idx.length === 1 ? ' project: ' : ' projects: ') +
-          idx.map(function (n) {
-            return '<a href="' + cards[n-1].getAttribute('data-project') + '">' + names[n-1] + '</a>';
-          }).join(' · ');
-      }
     });
   });
 })();

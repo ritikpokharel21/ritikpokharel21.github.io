@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="assets/css/style.css?v=6">
+  <link rel="stylesheet" href="assets/css/style.css?v=7">
 
   <script type="application/ld+json">
   {
@@ -898,35 +898,37 @@
       <div class="container">
         <p class="section-kicker mono">06 - SKILLS</p>
         <h2 id="skills-title">Technical toolkit</h2>
+        <p class="skill-hint">Tap a skill to see which projects prove it.</p>
+        <p class="skill-result" id="skillResult" aria-live="polite"></p>
         <div class="skill-groups">
           <div class="skill-group">
             <h3>GIS &amp; Esri</h3>
             <ul class="chips">
-              <li>ArcGIS Pro</li><li>ArcGIS Enterprise</li><li>Portal for ArcGIS</li><li>ArcGIS Server</li><li>ArcGIS Online</li><li>Experience Builder</li><li>Dashboards</li><li>Survey123</li><li>Field Maps</li><li>ModelBuilder</li><li>Spatial Analyst</li><li>Image Analyst</li><li>QGIS</li>
+              <li><button type="button" class="chip-btn">ArcGIS Pro</button></li><li><button type="button" class="chip-btn">ArcGIS Online</button></li><li><button type="button" class="chip-btn">ArcGIS Enterprise</button></li><li><button type="button" class="chip-btn">Portal for ArcGIS</button></li><li><button type="button" class="chip-btn">ArcGIS Server</button></li><li><button type="button" class="chip-btn">Experience Builder</button></li><li><button type="button" class="chip-btn">Dashboards</button></li><li><button type="button" class="chip-btn">Survey123</button></li><li><button type="button" class="chip-btn">Field Maps</button></li><li><button type="button" class="chip-btn">Spatial Analyst</button></li><li><button type="button" class="chip-btn">Image Analyst</button></li><li><button type="button" class="chip-btn">ModelBuilder</button></li><li><button type="button" class="chip-btn">QGIS</button></li>
             </ul>
           </div>
           <div class="skill-group">
             <h3>Programming &amp; Data</h3>
             <ul class="chips">
-              <li>R</li><li>Python</li><li>ArcPy</li><li>ArcGIS API for Python</li><li>pandas</li><li>NumPy</li><li>GeoPandas</li><li>scikit-learn</li><li>TensorFlow</li><li>PyTorch</li><li>SQL</li><li>GitHub</li><li>Jupyter</li><li>Arcade</li><li>JavaScript</li><li>QA/QC</li><li>EDA</li>
+              <li><button type="button" class="chip-btn">Python</button></li><li><button type="button" class="chip-btn">ArcPy</button></li><li><button type="button" class="chip-btn">ArcGIS API for Python</button></li><li><button type="button" class="chip-btn">SQL</button></li><li><button type="button" class="chip-btn">R</button></li><li><button type="button" class="chip-btn">pandas</button></li><li><button type="button" class="chip-btn">GeoPandas</button></li><li><button type="button" class="chip-btn">NumPy</button></li><li><button type="button" class="chip-btn">scikit-learn</button></li><li><button type="button" class="chip-btn">TensorFlow</button></li><li><button type="button" class="chip-btn">PyTorch</button></li><li><button type="button" class="chip-btn">JavaScript</button></li><li><button type="button" class="chip-btn">Arcade</button></li><li><button type="button" class="chip-btn">GitHub</button></li><li><button type="button" class="chip-btn">Jupyter</button></li><li><button type="button" class="chip-btn">QA/QC</button></li><li><button type="button" class="chip-btn">EDA</button></li>
             </ul>
           </div>
           <div class="skill-group">
             <h3>Remote Sensing &amp; GeoAI</h3>
             <ul class="chips">
-              <li>Drone / UAV (flight, mapping, data acquisition)</li><li>Pix4D Mapper</li><li>ArcGIS Drone2Map</li><li>Orthomosaics</li><li>DSM / DTM</li><li>Radiometric calibration</li><li>GCPs</li><li>NDVI / NDRE</li><li>Sentinel-2</li><li>Classification</li><li>Modeling</li>
+              <li><button type="button" class="chip-btn">Drone / UAV (flight, mapping, data acquisition)</button></li><li><button type="button" class="chip-btn">Orthomosaics</button></li><li><button type="button" class="chip-btn">Pix4D Mapper</button></li><li><button type="button" class="chip-btn">ArcGIS Drone2Map</button></li><li><button type="button" class="chip-btn">DSM / DTM</button></li><li><button type="button" class="chip-btn">NDVI / NDRE</button></li><li><button type="button" class="chip-btn">Classification</button></li><li><button type="button" class="chip-btn">Modeling</button></li><li><button type="button" class="chip-btn">Sentinel-2</button></li><li><button type="button" class="chip-btn">Radiometric calibration</button></li><li><button type="button" class="chip-btn">GCPs</button></li>
             </ul>
           </div>
           <div class="skill-group">
             <h3>Machine Learning</h3>
             <ul class="chips">
-              <li>Neural Network</li><li>Random Forest</li><li>XGBoost</li><li>Gradient boosting</li><li>SVM</li><li>Feature engineering</li><li>Cross-validation</li><li>Independent validation</li>
+              <li><button type="button" class="chip-btn">Random Forest</button></li><li><button type="button" class="chip-btn">XGBoost</button></li><li><button type="button" class="chip-btn">Neural Network</button></li><li><button type="button" class="chip-btn">Gradient boosting</button></li><li><button type="button" class="chip-btn">SVM</button></li><li><button type="button" class="chip-btn">Feature engineering</button></li><li><button type="button" class="chip-btn">Cross-validation</button></li><li><button type="button" class="chip-btn">Independent validation</button></li>
             </ul>
           </div>
           <div class="skill-group">
             <h3>Field &amp; Cartography</h3>
             <ul class="chips">
-              <li>GNSS / GPS data collection</li><li>Offline mobile deployment</li><li>Map series</li><li>Coordinate systems &amp; projections</li><li>Topology</li><li>Symbology</li><li>Print-ready layouts</li>
+              <li><button type="button" class="chip-btn">GNSS / GPS data collection</button></li><li><button type="button" class="chip-btn">Offline mobile deployment</button></li><li><button type="button" class="chip-btn">Map series</button></li><li><button type="button" class="chip-btn">Coordinate systems &amp; projections</button></li><li><button type="button" class="chip-btn">Symbology</button></li><li><button type="button" class="chip-btn">Topology</button></li><li><button type="button" class="chip-btn">Print-ready layouts</button></li>
             </ul>
           </div>
         </div>

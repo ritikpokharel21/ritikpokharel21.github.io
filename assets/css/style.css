@@ -398,9 +398,20 @@ html[data-theme="dark"] .btn-secondary { color: var(--accent-text); }
   font-size: 0.88rem; font-weight: 500; padding: 0.42em 0.95em; border-radius: 999px;
   border: 1px solid var(--line);
 }
-.chips li:nth-child(3n+1) { background: var(--chip-1); }
-.chips li:nth-child(3n+2) { background: var(--chip-2); }
-.chips li:nth-child(3n) { background: var(--chip-3); }
+.chips li { background: var(--chip-1); padding: 0; }
+.chip-btn {
+  font: inherit; color: inherit; background: none; border: 0; cursor: pointer;
+  padding: 0.42em 0.95em; border-radius: 999px;
+}
+.chip-btn:hover { color: var(--accent-text); }
+.chips li.skill-on { background: var(--accent); border-color: var(--accent); }
+.chips li.skill-on .chip-btn { color: #fff; }
+.skill-hint { color: var(--muted); margin-top: -0.4rem; }
+.skill-result { min-height: 1.5em; font-weight: 600; }
+.skill-result a { color: var(--accent-text); }
+.card { transition: opacity .35s ease, box-shadow .35s ease; }
+.cards.skill-filter .card { opacity: 0.35; }
+.cards.skill-filter .card.skill-proof { opacity: 1; box-shadow: 0 0 0 2px var(--accent), var(--shadow); }
 html[data-theme="dark"] .chips li { color: var(--ink); border-color: var(--line); }
 
 /* Map */

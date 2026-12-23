@@ -375,3 +375,59 @@
     onScroll();
   })();
 })();
+
+/* Select by skill: tap a skill, proving projects light up */
+(function () {
+  var proof = {
+    'ArcGIS Pro':[1,2,3,4,5,6,7],'ArcGIS Online':[2,6,7],'ArcGIS Enterprise':[6],
+    'Portal for ArcGIS':[6],'ArcGIS Server':[6],'Experience Builder':[2,6],
+    'Dashboards':[2,6],'Survey123':[2,4],'Field Maps':[4],'Spatial Analyst':[3,4],
+    'Image Analyst':[1,7],'ModelBuilder':[3,4],'QGIS':[3],
+    'Python':[1,3,5,7],'ArcPy':[3,4,7],'ArcGIS API for Python':[2,6],'SQL':[2,6],
+    'R':[1,3],'pandas':[1,5],'GeoPandas':[3],'NumPy':[1,5],'scikit-learn':[1,5],
+    'TensorFlow':[1,7],'PyTorch':[1],'JavaScript':[2],'Arcade':[2,6],'GitHub':[],
+    'Jupyter':[1,5],'QA/QC':[2,4,6],'EDA':[1,3,5],
+    'Drone / UAV (flight, mapping, data acquisition)':[1,5,7],'Orthomosaics':[1,5,7],
+    'Pix4D Mapper':[1,5],'ArcGIS Drone2Map':[],'DSM / DTM':[1,5,7],'NDVI / NDRE':[1,5],
+    'Classification':[1,3,7],'Modeling':[1,3,5],'Sentinel-2':[7],
+    'Radiometric calibration':[1,5],'GCPs':[1,5],
+    'Random Forest':[1,3,5],'XGBoost':[1,5],'Neural Network':[1,7],
+    'Gradient boosting':[1,5],'SVM':[1],'Feature engineering':[1,5],
+    'Cross-validation':[1,5],'Independent validation':[1,5],
+    'GNSS / GPS data collection':[1,4,5,7],'Offline mobile deployment':[4],
+    'Map series':[4],'Coordinate systems & projections':[1,4,7],
+    'Symbology':[2,4,7],'Topology':[4],'Print-ready layouts':[4]
+  };
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.cards .card'));
+  var result = document.getElementById('skillResult');
+  var grid = document.querySelector('.cards');
+  if (!cards.length || !result || !grid) return;
+  var names = cards.map(function (c) {
+    var h = c.querySelector('h3'); return h ? h.textContent.trim() : '';
+  });
+  var active = null;
+  document.querySelectorAll('.chip-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var skill = btn.textContent.trim();
+      document.querySelectorAll('.chips li.skill-on').forEach(function (li) { li.classList.remove('skill-on'); });
+      if (active === skill) {
+        active = null; grid.classList.remove('skill-filter');
+        cards.forEach(function (c) { c.classList.remove('skill-proof'); });
+        result.textContent = ''; return;
+      }
+      active = skill;
+      btn.parentElement.classList.add('skill-on');
+      var idx = proof[skill] || [];
+      grid.classList.add('skill-filter');
+      cards.forEach(function (c, i) { c.classList.toggle('skill-proof', idx.indexOf(i + 1) !== -1); });
+      if (!idx.length) {
+        result.textContent = skill + ' - certified, see the certificates page.';
+      } else {
+        result.innerHTML = skill + ' - proven in ' + idx.length + (idx.length === 1 ? ' project: ' : ' projects: ') +
+          idx.map(function (n) {
+            return '<a href="' + cards[n-1].getAttribute('data-project') + '">' + names[n-1] + '</a>';
+          }).join(' · ') + ' <a href="#projects">(see them light up)</a>';
+      }
+    });
+  });
+})();

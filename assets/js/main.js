@@ -379,7 +379,7 @@
 /* Select by skill: tap a skill, proving projects light up */
 (function () {
   var proof = {
-    'ArcGIS Pro':[1,2,3,4,5,6,7],'ArcGIS Online':[2,3,4,6,7],'ArcGIS Enterprise':[2,4,6,7],
+    'ArcGIS Pro':[1,2,3,4,5,6,7,8],'ArcGIS Online':[2,3,4,6,7,8],'ArcGIS Enterprise':[2,4,6,7],
     'Portal for ArcGIS':[2,4,6,7],'ArcGIS Server':[2,4,6,7],'Experience Builder':[2,4,6,7],
     'Dashboards':[2,4,6,7],'Survey123':[2,3,4,6,7],'Field Maps':[2,3,4,6,7],'Spatial Analyst':[1,2,3,4,5,6,7],
     'Image Analyst':[1,3,5,6,7],'ModelBuilder':[1,2,3,4,5,6,7],'QGIS':[1,3,4,5,7],
@@ -387,7 +387,7 @@
     'R':[1,3,4],'pandas':[1,2,4,6,7],'GeoPandas':[1,2,4,6,7],'NumPy':[1,2,4,6,7],
     'scikit-learn':[1,5,7],'TensorFlow':[1,5,7],'PyTorch':[1,5,7],'JavaScript':[2,4,6,7],
     'Arcade':[2,3,4,6,7],'GitHub':[1,5],'Jupyter':[1,2,3,4,5,6,7],
-    'QA/QC':[1,2,3,4,5,6,7],'EDA':[1,2,3,4,5,6,7],
+    'QA/QC':[1,2,3,4,5,6,7,8],'EDA':[1,2,3,4,5,6,7],
     'Drone / UAV (flight, mapping, data acquisition)':[1,5,6,7],'Orthomosaics':[1,4,5,7],
     'Pix4D Mapper':[1,5],'ArcGIS Drone2Map':[7],'DSM / DTM':[1,4,5,7],'NDVI / NDRE':[1,5],
     'Classification':[1,5],'Modeling':[1,5,7],'Sentinel-2':[6,7],
@@ -396,8 +396,8 @@
     'Gradient boosting':[1,5],'SVM':[1,5],'Feature engineering':[1,5,6,7],
     'Cross-validation':[1,5,7],'Independent validation':[1,5],
     'GNSS / GPS data collection':[1,2,3,4,5,6,7],'Offline mobile deployment':[4,6],
-    'Map series':[4],'Coordinate systems & projections':[1,2,3,4,5,6,7],
-    'Symbology':[1,2,3,4,5,6,7],'Topology':[3,4,6],'Print-ready layouts':[1,3,4,5,6]
+    'Map series':[4],'Coordinate systems & projections':[1,2,3,4,5,6,7,8],
+    'Symbology':[1,2,3,4,5,6,7,8],'Topology':[3,4,6],'Print-ready layouts':[1,3,4,5,6]
   };
   var cards = Array.prototype.slice.call(document.querySelectorAll('.cards .card'));
   if (!cards.length) return;

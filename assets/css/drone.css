@@ -1,0 +1,15 @@
+/* Drone companion: PC only. Never blocks clicks, text selection or links. */
+.drone-pad, .drone-fly, .drone-shot, .drone-land { display: none; }
+@media (min-width: 1024px) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .drone-pad { display: block; position: absolute; width: 130px; height: 130px; margin: -65px 0 0 -65px; pointer-events: none; }
+  .drone-fly { display: block; position: fixed; left: 0; top: 0; z-index: 50; pointer-events: none; will-change: transform; }
+  .drone-shot { display: block; position: fixed; left: 0; top: 0; z-index: 49; pointer-events: none; opacity: 0; border-radius: 14px; }
+  .drone-shot i { position: absolute; width: 26px; height: 26px; border: 3px solid var(--accent-text); }
+  .drone-shot i:nth-child(1) { left: 0; top: 0; border-right: 0; border-bottom: 0; border-top-left-radius: 12px; }
+  .drone-shot i:nth-child(2) { right: 0; top: 0; border-left: 0; border-bottom: 0; border-top-right-radius: 12px; }
+  .drone-shot i:nth-child(3) { right: 0; bottom: 0; border-left: 0; border-top: 0; border-bottom-right-radius: 12px; }
+  .drone-shot i:nth-child(4) { left: 0; bottom: 0; border-right: 0; border-top: 0; border-bottom-left-radius: 12px; }
+  .drone-land { display: block; position: fixed; right: 20px; bottom: 20px; z-index: 55; padding: 0.5rem 0.95rem; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); font: 500 0.82rem var(--font-body); cursor: pointer; }
+  .drone-land:hover, .drone-land:focus-visible { color: var(--accent-text); border-color: var(--accent-text); }
+  .drone-fly[hidden], .drone-shot[hidden], .drone-land[hidden] { display: none; }
+}

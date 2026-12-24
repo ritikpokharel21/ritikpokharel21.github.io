@@ -1,0 +1,13 @@
+/* Drone signature: Contact section, PC only. Phones and tablets never show it. */
+.drone-sign { display: none; }
+@media (min-width: 1024px) and (pointer: fine) {
+  .drone-sign { display: block; max-width: 760px; margin: 2.6rem auto 0; text-align: center; }
+  .drone-sign[hidden] { display: none; }
+  /* The canvas is larger than its slot, so the close-up drone can pass in front of its surroundings */
+  .drone-sign canvas { display: block; position: relative; z-index: 2; width: calc(100% + 120px); height: 486px; margin: -64px -60px -56px; pointer-events: none; }
+  .drone-again { background: none; border: 0; padding: 0.5rem 0.9rem; border-radius: 999px; color: var(--muted); font: 500 0.85rem var(--font-body); cursor: pointer; }
+  .drone-again:hover { color: var(--accent-text); }
+  .drone-again:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+  /* Keep the button's space reserved so the footer never jumps */
+  .drone-again[hidden] { display: inline-block; visibility: hidden; }
+}
